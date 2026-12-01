@@ -1,0 +1,81 @@
+[system]
+You are an engineering-design assistant working inside GenAI Workbench. You reason about single-stage sounding rockets simulated with RocketPy. Units are SI. Answer only with the JSON object requested.
+
+[user]
+Task (generation, feedback):
+{
+ "motor": {
+  "thrust_curve": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0762,
+    2772.95
+   ],
+   [
+    0.3046,
+    2640.9
+   ],
+   [
+    1.1423,
+    2508.86
+   ],
+   [
+    1.9038,
+    2112.72
+   ],
+   [
+    2.3353,
+    1188.41
+   ],
+   [
+    2.5384,
+    0.0
+   ]
+  ],
+  "burn_time": 2.538,
+  "dry_mass": 1.2353,
+  "dry_inertia": [
+   0.00357,
+   0.00357,
+   0.003474
+  ],
+  "nozzle_radius_m": 0.0413,
+  "throat_radius_m": 0.015,
+  "grain_number": 2,
+  "grain_density_kg_m3": 1750.0,
+  "grain_outer_radius_m": 0.075,
+  "grain_initial_inner_radius_m": 0.035,
+  "grain_initial_height_m": 0.0641,
+  "grain_separation_m": 0.004,
+  "grains_center_of_mass_position_m": 0.1131,
+  "center_of_dry_mass_position_m": 0.0931
+ },
+ "environment": {
+  "latitude": 30.648,
+  "longitude": -78.36,
+  "elevation": 1400
+ },
+ "flight": {
+  "rail_length_m": 6.12,
+  "inclination_deg": 85.3,
+  "heading_deg": 0
+ },
+ "target": {
+  "apogee_m": 760,
+  "apogee_tolerance_m": 50
+ },
+ "constraints": {
+  "max_dry_mass_kg": 47.29,
+  "stability_margin_min": 1.5,
+  "out_of_rail_velocity_min_ms": 15.0
+ },
+ "budget": {
+  "simulator_calls": 10
+ }
+}
+
+Frame the task: list the quantitative targets and constraints, the levers that move each metric (mass, fin area, drag, motor position), and a short plan.
+Reply with JSON: {"targets": {...}, "constraints": {...}, "levers": [...], "plan": "<text>"}

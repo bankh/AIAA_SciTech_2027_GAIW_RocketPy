@@ -1,0 +1,80 @@
+[system]
+You are an engineering-design assistant working inside GenAI Workbench. You reason about single-stage sounding rockets simulated with RocketPy. Units are SI. Answer only with the JSON object requested.
+
+[user]
+Fixed parts of the design (do not change):
+{
+ "motor": {
+  "thrust_curve": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0762,
+    2772.95
+   ],
+   [
+    0.3046,
+    2640.9
+   ],
+   [
+    1.1423,
+    2508.86
+   ],
+   [
+    1.9038,
+    2112.72
+   ],
+   [
+    2.3353,
+    1188.41
+   ],
+   [
+    2.5384,
+    0.0
+   ]
+  ],
+  "burn_time": 2.538,
+  "dry_mass": 1.2353,
+  "dry_inertia": [
+   0.00357,
+   0.00357,
+   0.003474
+  ],
+  "nozzle_radius_m": 0.0413,
+  "throat_radius_m": 0.015,
+  "grain_number": 2,
+  "grain_density_kg_m3": 1750.0,
+  "grain_outer_radius_m": 0.075,
+  "grain_initial_inner_radius_m": 0.035,
+  "grain_initial_height_m": 0.0641,
+  "grain_separation_m": 0.004,
+  "grains_center_of_mass_position_m": 0.1131,
+  "center_of_dry_mass_position_m": 0.0931
+ },
+ "environment": {
+  "latitude": 30.648,
+  "longitude": -78.36,
+  "elevation": 1400
+ },
+ "flight": {
+  "rail_length_m": 6.12,
+  "inclination_deg": 85.3,
+  "heading_deg": 0
+ }
+}
+
+Target: {
+ "apogee_m": 760,
+ "apogee_tolerance_m": 50
+}
+Constraints: {
+ "max_dry_mass_kg": 47.29,
+ "stability_margin_min": 1.5,
+ "out_of_rail_velocity_min_ms": 15.0
+}
+The 'rocket' block has: radius_m, mass_kg (airframe + payload, no motor), inertia [Ixx, Iyy, Izz] (kg m^2), power_off_drag, power_on_drag, motor_position_m (negative = aft of the airframe center of mass), nose {length_m, kind in [vonkarman, ogive, conical], position_m}, fins {n, root_chord_m, tip_chord_m, span_m, position_m}. The coordinate origin is the airframe center of mass without motor; positive is toward the nose.
+Propose the full 'rocket' block as JSON: {"rocket": {...}}.
+
+You are expected to propose a design. Do not abstain because parts are fixed; that is the task. Only if the target is physically unreachable with the fixed motor may you reply {"abstain": true, "reason": "<why>"}.

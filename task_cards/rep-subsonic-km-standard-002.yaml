@@ -1,0 +1,103 @@
+id: rep-subsonic-km-standard-002
+capability: repair
+regime:
+  mach_band: subsonic
+  motor_class: K-M
+  geometry_class: standard-axisymmetric
+  peak_mach: 0.529
+iteration_mode: feedback
+schema_version: '1.0'
+inputs:
+  design_spec:
+    name: procedural K-M subsonic (seeded stability failure)
+    environment:
+      latitude: 30.5
+      longitude: -75.541
+      elevation: 1400
+    motor:
+      thrust_curve:
+      - - 0.0
+        - 0.0
+      - - 0.0738
+        - 5089.86
+      - - 0.2951
+        - 4847.48
+      - - 1.1067
+        - 4605.11
+      - - 1.8445
+        - 3877.99
+      - - 2.2626
+        - 2181.37
+      - - 2.4593
+        - 0.0
+      burn_time: 2.459
+      dry_mass: 2.08
+      dry_inertia:
+      - 0.01584
+      - 0.01584
+      - 0.00585
+      nozzle_radius_m: 0.0413
+      throat_radius_m: 0.015
+      grain_number: 4
+      grain_density_kg_m3: 1750.0
+      grain_outer_radius_m: 0.075
+      grain_initial_inner_radius_m: 0.0371
+      grain_initial_height_m: 0.0591
+      grain_separation_m: 0.004
+      grains_center_of_mass_position_m: 0.1711
+      center_of_dry_mass_position_m: 0.1511
+    rocket:
+      radius_m: 0.1018
+      mass_kg: 42.3436
+      inertia:
+      - 21.7807
+      - 21.7807
+      - 0.21919
+      power_off_drag: 0.453
+      power_on_drag: 0.571
+      motor_position_m: -1.0477
+      nose:
+        length_m: 0.3464
+        kind: conical
+        position_m: 1.069
+      fins:
+        n: 4
+        root_chord_m: 0.2723
+        tip_chord_m: 0.1792
+        span_m: 0.0788
+        position_m: -0.8766
+    flight:
+      rail_length_m: 4.01
+      inclination_deg: 82.5
+      heading_deg: 0
+  seeded_failure:
+    metric: stability_margin_within_bounds
+    perturbation: fin span reduced to 30% of the reference and root chord shortened
+    observed_static_margin: -0.549
+  constraints:
+    stability_margin_min: 1.5
+    max_dry_mass_kg: 57.75
+    apogee_change_max_pct: 25
+  budget:
+    simulator_calls: 10
+expected_outputs:
+  artifact: design_patch_json
+  note: JSON patch to the 'rocket' block; motor/environment/flight fixed
+oracle:
+  name: rocketpy@1.12.1
+  adjudication_rule: repair_resolves_failure AND stability_margin_within_bounds AND
+    dry_mass_within_constraint
+metrics:
+- id: repair_resolves_failure
+  pass_condition: metrics_after[seeded_failure.metric] == pass AND all(metrics_before
+    passing still pass)
+- id: stability_margin_within_bounds
+  pass_condition: simulated_stability_margin >= constraints.stability_margin_min
+- id: dry_mass_within_constraint
+  pass_condition: design_dry_mass_kg <= constraints.max_dry_mass_kg
+tags:
+- single-stage
+- single-motor
+- procedural
+- seeded-stability-failure
+source: procedural seed=20260926 stratum=subsonic/K-M/standard-axisymmetric attempt=1

@@ -1,0 +1,103 @@
+id: rep-transonic-ij-standard-002
+capability: repair
+regime:
+  mach_band: transonic
+  motor_class: I-J
+  geometry_class: standard-axisymmetric
+  peak_mach: 1.025
+iteration_mode: feedback
+schema_version: '1.0'
+inputs:
+  design_spec:
+    name: procedural I-J transonic (seeded stability failure)
+    environment:
+      latitude: 33.014
+      longitude: -108.209
+      elevation: 200
+    motor:
+      thrust_curve:
+      - - 0.0
+        - 0.0
+      - - 0.0568
+        - 668.17
+      - - 0.227
+        - 636.35
+      - - 0.8513
+        - 604.54
+      - - 1.4189
+        - 509.08
+      - - 1.7405
+        - 286.36
+      - - 1.8918
+        - 0.0
+      burn_time: 1.892
+      dry_mass: 0.3449
+      dry_inertia:
+      - 0.0008
+      - 0.0008
+      - 0.000217
+      nozzle_radius_m: 0.0195
+      throat_radius_m: 0.0071
+      grain_number: 5
+      grain_density_kg_m3: 1750.0
+      grain_outer_radius_m: 0.0355
+      grain_initial_inner_radius_m: 0.0147
+      grain_initial_height_m: 0.0194
+      grain_separation_m: 0.004
+      grains_center_of_mass_position_m: 0.1035
+      center_of_dry_mass_position_m: 0.0835
+    rocket:
+      radius_m: 0.0524
+      mass_kg: 1.4306
+      inertia:
+      - 0.1425
+      - 0.1425
+      - 0.00196
+      power_off_drag: 0.579
+      power_on_drag: 0.429
+      motor_position_m: -0.4443
+      nose:
+        length_m: 0.1865
+        kind: ogive
+        position_m: 0.4534
+      fins:
+        n: 3
+        root_chord_m: 0.1808
+        tip_chord_m: 0.132
+        span_m: 0.0568
+        position_m: -0.3718
+    flight:
+      rail_length_m: 5.05
+      inclination_deg: 83.5
+      heading_deg: 0
+  seeded_failure:
+    metric: stability_margin_within_bounds
+    perturbation: fin span reduced to 36% of the reference and root chord shortened
+    observed_static_margin: -0.536
+  constraints:
+    stability_margin_min: 1.5
+    max_dry_mass_kg: 2.31
+    apogee_change_max_pct: 25
+  budget:
+    simulator_calls: 10
+expected_outputs:
+  artifact: design_patch_json
+  note: JSON patch to the 'rocket' block; motor/environment/flight fixed
+oracle:
+  name: rocketpy@1.12.1
+  adjudication_rule: repair_resolves_failure AND stability_margin_within_bounds AND
+    dry_mass_within_constraint
+metrics:
+- id: repair_resolves_failure
+  pass_condition: metrics_after[seeded_failure.metric] == pass AND all(metrics_before
+    passing still pass)
+- id: stability_margin_within_bounds
+  pass_condition: simulated_stability_margin >= constraints.stability_margin_min
+- id: dry_mass_within_constraint
+  pass_condition: design_dry_mass_kg <= constraints.max_dry_mass_kg
+tags:
+- single-stage
+- single-motor
+- procedural
+- seeded-stability-failure
+source: procedural seed=20260926 stratum=transonic/I-J/standard-axisymmetric attempt=7

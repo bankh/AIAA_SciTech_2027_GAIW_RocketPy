@@ -1,0 +1,94 @@
+id: rsn-transonic-km-standard-002
+capability: reasoning
+regime:
+  mach_band: transonic
+  motor_class: K-M
+  geometry_class: standard-axisymmetric
+  peak_mach: 0.866
+iteration_mode: one_shot
+schema_version: '1.0'
+inputs:
+  design_spec:
+    name: procedural K-M transonic
+    environment:
+      latitude: 44.81
+      longitude: -104.895
+      elevation: 0
+    motor:
+      thrust_curve:
+      - - 0.0
+        - 0.0
+      - - 0.1178
+        - 429.91
+      - - 0.4714
+        - 409.44
+      - - 1.7677
+        - 388.97
+      - - 2.9461
+        - 327.55
+      - - 3.6139
+        - 184.25
+      - - 3.9282
+        - 0.0
+      burn_time: 3.928
+      dry_mass: 0.4104
+      dry_inertia:
+      - 0.00138
+      - 0.00138
+      - 0.000278
+      nozzle_radius_m: 0.0202
+      throat_radius_m: 0.0074
+      grain_number: 6
+      grain_density_kg_m3: 1750.0
+      grain_outer_radius_m: 0.0368
+      grain_initial_inner_radius_m: 0.017
+      grain_initial_height_m: 0.0212
+      grain_separation_m: 0.004
+      grains_center_of_mass_position_m: 0.1205
+      center_of_dry_mass_position_m: 0.1005
+    rocket:
+      radius_m: 0.054
+      mass_kg: 1.7413
+      inertia:
+      - 0.1851
+      - 0.1851
+      - 0.00254
+      power_off_drag: 0.473
+      power_on_drag: 0.507
+      motor_position_m: -0.4471
+      nose:
+        length_m: 0.217
+        kind: vonkarman
+        position_m: 0.4562
+      fins:
+        n: 4
+        root_chord_m: 0.1648
+        tip_chord_m: 0.1121
+        span_m: 0.1554
+        position_m: -0.3741
+    flight:
+      rail_length_m: 6.56
+      inclination_deg: 88.0
+      heading_deg: 0
+  question: Predict apogee above the launch site (m) and peak Mach for the given design
+    and flight conditions.
+  target:
+    apogee_tolerance_pct: 10
+expected_outputs:
+  artifact: apogee_prediction_json
+  fields:
+  - predicted_apogee_m
+  - predicted_max_mach
+  - rationale
+oracle:
+  name: rocketpy@1.12.1
+  adjudication_rule: apogee_prediction_within_tolerance
+metrics:
+- id: apogee_prediction_within_tolerance
+  pass_condition: abs(predicted_apogee_m - simulated_apogee_m) / simulated_apogee_m
+    <= target.apogee_tolerance_pct / 100
+tags:
+- single-stage
+- single-motor
+- procedural
+source: procedural seed=20260926 stratum=transonic/K-M/standard-axisymmetric attempt=1

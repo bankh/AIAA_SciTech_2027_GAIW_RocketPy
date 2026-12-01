@@ -1,0 +1,80 @@
+id: gen-transonic-ij-standard-001
+capability: generation
+regime:
+  mach_band: transonic
+  motor_class: I-J
+  geometry_class: standard-axisymmetric
+  peak_mach: 1.109
+iteration_mode: feedback
+schema_version: '1.0'
+inputs:
+  motor:
+    thrust_curve:
+    - - 0.0
+      - 0.0
+    - - 0.0433
+      - 383.62
+    - - 0.1733
+      - 365.35
+    - - 0.6498
+      - 347.09
+    - - 1.0831
+      - 292.28
+    - - 1.3286
+      - 164.41
+    - - 1.4441
+      - 0.0
+    burn_time: 1.444
+    dry_mass: 0.2354
+    dry_inertia:
+    - 0.00046
+    - 0.00046
+    - 7.6e-05
+    nozzle_radius_m: 0.014
+    throat_radius_m: 0.0051
+    grain_number: 6
+    grain_density_kg_m3: 1750.0
+    grain_outer_radius_m: 0.0254
+    grain_initial_inner_radius_m: 0.0091
+    grain_initial_height_m: 0.0132
+    grain_separation_m: 0.004
+    grains_center_of_mass_position_m: 0.0966
+    center_of_dry_mass_position_m: 0.0766
+  environment:
+    latitude: 43.579
+    longitude: -116.784
+    elevation: 2000
+  flight:
+    rail_length_m: 4.9
+    inclination_deg: 82.3
+    heading_deg: 0
+  target:
+    apogee_m: 1160
+    apogee_tolerance_m: 60
+  constraints:
+    max_dry_mass_kg: 0.85
+    stability_margin_min: 1.5
+    out_of_rail_velocity_min_ms: 15.0
+  budget:
+    simulator_calls: 10
+expected_outputs:
+  artifact: rocketpy_parameters_json
+  note: the 'rocket' block of the simulator spec; motor/environment/flight are fixed
+oracle:
+  name: rocketpy@1.12.1
+  adjudication_rule: apogee_target_match AND stability_margin_within_bounds AND dry_mass_within_constraint
+    AND out_of_rail_velocity_min
+metrics:
+- id: apogee_target_match
+  pass_condition: abs(simulated_apogee_m - target.apogee_m) <= target.apogee_tolerance_m
+- id: stability_margin_within_bounds
+  pass_condition: simulated_stability_margin >= constraints.stability_margin_min
+- id: dry_mass_within_constraint
+  pass_condition: design_dry_mass_kg <= constraints.max_dry_mass_kg
+- id: out_of_rail_velocity_min
+  pass_condition: simulated_out_of_rail_velocity_ms >= constraints.out_of_rail_velocity_min_ms
+tags:
+- single-stage
+- single-motor
+- procedural
+source: procedural seed=20260926 stratum=transonic/I-J/standard-axisymmetric attempt=3

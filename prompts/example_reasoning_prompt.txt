@@ -1,0 +1,95 @@
+[system]
+You are an engineering-design assistant working inside GenAI Workbench. You reason about single-stage sounding rockets simulated with RocketPy. Units are SI. Answer only with the JSON object requested.
+
+[user]
+Design and flight conditions (RocketPy spec):
+{
+ "name": "procedural K-M subsonic",
+ "environment": {
+  "latitude": 30.648,
+  "longitude": -78.36,
+  "elevation": 1400
+ },
+ "motor": {
+  "thrust_curve": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0762,
+    2772.95
+   ],
+   [
+    0.3046,
+    2640.9
+   ],
+   [
+    1.1423,
+    2508.86
+   ],
+   [
+    1.9038,
+    2112.72
+   ],
+   [
+    2.3353,
+    1188.41
+   ],
+   [
+    2.5384,
+    0.0
+   ]
+  ],
+  "burn_time": 2.538,
+  "dry_mass": 1.2353,
+  "dry_inertia": [
+   0.00357,
+   0.00357,
+   0.003474
+  ],
+  "nozzle_radius_m": 0.0413,
+  "throat_radius_m": 0.015,
+  "grain_number": 2,
+  "grain_density_kg_m3": 1750.0,
+  "grain_outer_radius_m": 0.075,
+  "grain_initial_inner_radius_m": 0.035,
+  "grain_initial_height_m": 0.0641,
+  "grain_separation_m": 0.004,
+  "grains_center_of_mass_position_m": 0.1131,
+  "center_of_dry_mass_position_m": 0.0931
+ },
+ "rocket": {
+  "radius_m": 0.1018,
+  "mass_kg": 35.142,
+  "inertia": [
+   18.1856,
+   18.1856,
+   0.18191
+  ],
+  "power_off_drag": 0.48,
+  "power_on_drag": 0.545,
+  "motor_position_m": -1.011,
+  "nose": {
+   "length_m": 0.4286,
+   "kind": "ogive",
+   "position_m": 1.0317
+  },
+  "fins": {
+   "n": 4,
+   "root_chord_m": 0.2432,
+   "tip_chord_m": 0.1612,
+   "span_m": 0.1558,
+   "position_m": -0.846
+  }
+ },
+ "flight": {
+  "rail_length_m": 6.12,
+  "inclination_deg": 85.3,
+  "heading_deg": 0
+ }
+}
+
+Question: Predict apogee above the launch site (m) and peak Mach for the given design and flight conditions.
+Reason from first principles (impulse, mass, drag, gravity, thrust-to-weight). Do not assume access to a simulator.
+Reply with JSON: {"predicted_apogee_m": <number, meters above launch site>, "predicted_max_mach": <number>, "rationale": "<3-6 sentences>"}

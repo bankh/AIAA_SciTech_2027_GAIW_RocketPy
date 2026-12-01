@@ -1,0 +1,94 @@
+id: rsn-subsonic-km-standard-001
+capability: reasoning
+regime:
+  mach_band: subsonic
+  motor_class: K-M
+  geometry_class: standard-axisymmetric
+  peak_mach: 0.349
+iteration_mode: one_shot
+schema_version: '1.0'
+inputs:
+  design_spec:
+    name: procedural K-M subsonic
+    environment:
+      latitude: 30.648
+      longitude: -78.36
+      elevation: 1400
+    motor:
+      thrust_curve:
+      - - 0.0
+        - 0.0
+      - - 0.0762
+        - 2772.95
+      - - 0.3046
+        - 2640.9
+      - - 1.1423
+        - 2508.86
+      - - 1.9038
+        - 2112.72
+      - - 2.3353
+        - 1188.41
+      - - 2.5384
+        - 0.0
+      burn_time: 2.538
+      dry_mass: 1.2353
+      dry_inertia:
+      - 0.00357
+      - 0.00357
+      - 0.003474
+      nozzle_radius_m: 0.0413
+      throat_radius_m: 0.015
+      grain_number: 2
+      grain_density_kg_m3: 1750.0
+      grain_outer_radius_m: 0.075
+      grain_initial_inner_radius_m: 0.035
+      grain_initial_height_m: 0.0641
+      grain_separation_m: 0.004
+      grains_center_of_mass_position_m: 0.1131
+      center_of_dry_mass_position_m: 0.0931
+    rocket:
+      radius_m: 0.1018
+      mass_kg: 35.142
+      inertia:
+      - 18.1856
+      - 18.1856
+      - 0.18191
+      power_off_drag: 0.48
+      power_on_drag: 0.545
+      motor_position_m: -1.011
+      nose:
+        length_m: 0.4286
+        kind: ogive
+        position_m: 1.0317
+      fins:
+        n: 4
+        root_chord_m: 0.2432
+        tip_chord_m: 0.1612
+        span_m: 0.1558
+        position_m: -0.846
+    flight:
+      rail_length_m: 6.12
+      inclination_deg: 85.3
+      heading_deg: 0
+  question: Predict apogee above the launch site (m) and peak Mach for the given design
+    and flight conditions.
+  target:
+    apogee_tolerance_pct: 10
+expected_outputs:
+  artifact: apogee_prediction_json
+  fields:
+  - predicted_apogee_m
+  - predicted_max_mach
+  - rationale
+oracle:
+  name: rocketpy@1.12.1
+  adjudication_rule: apogee_prediction_within_tolerance
+metrics:
+- id: apogee_prediction_within_tolerance
+  pass_condition: abs(predicted_apogee_m - simulated_apogee_m) / simulated_apogee_m
+    <= target.apogee_tolerance_pct / 100
+tags:
+- single-stage
+- single-motor
+- procedural
+source: procedural seed=20260926 stratum=subsonic/K-M/standard-axisymmetric attempt=2

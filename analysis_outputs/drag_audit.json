@@ -1,0 +1,256 @@
+{
+ "final": {
+  "gaiw-vllm-7b|L50k-S10": {
+   "tasks": 0
+  },
+  "gaiw-vllm-7b|L10k-S10": {
+   "tasks": 0
+  },
+  "gaiw-vllm-7b|L100k-S10": {
+   "tasks": 0
+  },
+  "gaiw-vllm-7b|L50k-S5": {
+   "tasks": 0
+  },
+  "gaiw-vllm-7b|L50k-S20": {
+   "accepted": 1,
+   "as_saved": 1,
+   "task_drag": 0,
+   "task_drag_inertia": 0,
+   "tasks": 0
+  },
+  "gaiw-vllm-32b|L50k-S10": {
+   "accepted": 43,
+   "as_saved": 43,
+   "task_drag": 2,
+   "task_drag_inertia": 2,
+   "tasks": 2
+  },
+  "gaiw-vllm-32b|L10k-S10": {
+   "accepted": 8,
+   "as_saved": 8,
+   "task_drag": 1,
+   "task_drag_inertia": 1,
+   "tasks": 1
+  },
+  "gaiw-vllm-32b|L100k-S10": {
+   "accepted": 43,
+   "as_saved": 43,
+   "task_drag": 2,
+   "task_drag_inertia": 2,
+   "tasks": 2
+  },
+  "gaiw-vllm-32b|L50k-S5": {
+   "accepted": 14,
+   "as_saved": 14,
+   "task_drag": 1,
+   "task_drag_inertia": 1,
+   "tasks": 1
+  },
+  "gaiw-vllm-32b|L50k-S20": {
+   "accepted": 51,
+   "as_saved": 51,
+   "task_drag": 2,
+   "task_drag_inertia": 2,
+   "tasks": 2
+  },
+  "gaiw-vllm-72b|L50k-S10": {
+   "accepted": 51,
+   "as_saved": 51,
+   "task_drag": 16,
+   "task_drag_inertia": 16,
+   "tasks": 8
+  },
+  "gaiw-vllm-72b|L10k-S10": {
+   "accepted": 26,
+   "as_saved": 26,
+   "task_drag": 9,
+   "task_drag_inertia": 9,
+   "tasks": 6
+  },
+  "gaiw-vllm-72b|L100k-S10": {
+   "accepted": 51,
+   "as_saved": 51,
+   "task_drag": 16,
+   "task_drag_inertia": 16,
+   "tasks": 8
+  },
+  "gaiw-vllm-72b|L50k-S5": {
+   "accepted": 35,
+   "as_saved": 35,
+   "task_drag": 11,
+   "task_drag_inertia": 11,
+   "tasks": 8
+  },
+  "gaiw-vllm-72b|L50k-S20": {
+   "accepted": 54,
+   "as_saved": 54,
+   "task_drag": 17,
+   "task_drag_inertia": 17,
+   "tasks": 8
+  },
+  "gaiw-vllm-qwen3.8-27b|L50k-S10": {
+   "accepted": 24,
+   "as_saved": 24,
+   "task_drag": 3,
+   "task_drag_inertia": 3,
+   "tasks": 3
+  },
+  "gaiw-vllm-qwen3.8-27b|L10k-S10": {
+   "tasks": 0
+  },
+  "gaiw-vllm-qwen3.8-27b|L100k-S10": {
+   "accepted": 51,
+   "as_saved": 51,
+   "task_drag": 7,
+   "task_drag_inertia": 7,
+   "tasks": 5
+  },
+  "gaiw-vllm-qwen3.8-27b|L50k-S5": {
+   "accepted": 24,
+   "as_saved": 24,
+   "task_drag": 3,
+   "task_drag_inertia": 3,
+   "tasks": 3
+  },
+  "gaiw-vllm-qwen3.8-27b|L50k-S20": {
+   "accepted": 24,
+   "as_saved": 24,
+   "task_drag": 3,
+   "task_drag_inertia": 3,
+   "tasks": 3
+  },
+  "gaiw-vllm-reasoning|L50k-S10": {
+   "accepted": 48,
+   "as_saved": 48,
+   "task_drag": 12,
+   "task_drag_inertia": 12,
+   "tasks": 8
+  },
+  "gaiw-vllm-reasoning|L10k-S10": {
+   "accepted": 1,
+   "as_saved": 1,
+   "task_drag": 1,
+   "task_drag_inertia": 1,
+   "tasks": 1
+  },
+  "gaiw-vllm-reasoning|L100k-S10": {
+   "accepted": 63,
+   "as_saved": 63,
+   "task_drag": 13,
+   "task_drag_inertia": 13,
+   "tasks": 9
+  },
+  "gaiw-vllm-reasoning|L50k-S5": {
+   "accepted": 48,
+   "as_saved": 48,
+   "task_drag": 12,
+   "task_drag_inertia": 12,
+   "tasks": 8
+  },
+  "gaiw-vllm-reasoning|L50k-S20": {
+   "accepted": 48,
+   "as_saved": 48,
+   "task_drag": 12,
+   "task_drag_inertia": 12,
+   "tasks": 8
+  },
+  "gaiw-vllm-32b-int4|L50k-S10": {
+   "accepted": 7,
+   "as_saved": 7,
+   "task_drag": 1,
+   "task_drag_inertia": 1,
+   "tasks": 1
+  },
+  "gaiw-vllm-32b-int4|L10k-S10": {
+   "accepted": 4,
+   "as_saved": 4,
+   "task_drag": 2,
+   "task_drag_inertia": 2,
+   "tasks": 1
+  },
+  "gaiw-vllm-32b-int4|L100k-S10": {
+   "accepted": 10,
+   "as_saved": 10,
+   "task_drag": 0,
+   "task_drag_inertia": 0,
+   "tasks": 0
+  },
+  "gaiw-vllm-32b-int4|L50k-S5": {
+   "accepted": 2,
+   "as_saved": 2,
+   "task_drag": 0,
+   "task_drag_inertia": 0,
+   "tasks": 0
+  },
+  "gaiw-vllm-32b-int4|L50k-S20": {
+   "accepted": 13,
+   "as_saved": 13,
+   "task_drag": 0,
+   "task_drag_inertia": 0,
+   "tasks": 0
+  }
+ },
+ "any_proposal_center": {
+  "gaiw-vllm-7b": {
+   "runs": 66,
+   "scored_pass": 0,
+   "sims": 21,
+   "hit": 2,
+   "hit_scored_fail": 2,
+   "hit_within_budget": 2,
+   "tasks": 2,
+   "tasks_within_budget": 2
+  },
+  "gaiw-vllm-32b": {
+   "runs": 66,
+   "scored_pass": 43,
+   "sims": 465,
+   "hit": 5,
+   "hit_scored_fail": 2,
+   "hit_within_budget": 5,
+   "tasks": 5,
+   "tasks_within_budget": 5
+  },
+  "gaiw-vllm-72b": {
+   "runs": 66,
+   "scored_pass": 51,
+   "sims": 274,
+   "hit": 19,
+   "hit_scored_fail": 2,
+   "hit_within_budget": 19,
+   "tasks": 9,
+   "tasks_within_budget": 9
+  },
+  "gaiw-vllm-qwen3.8-27b": {
+   "runs": 66,
+   "scored_pass": 24,
+   "sims": 106,
+   "hit": 10,
+   "hit_scored_fail": 7,
+   "hit_within_budget": 4,
+   "tasks": 7,
+   "tasks_within_budget": 4
+  },
+  "gaiw-vllm-reasoning": {
+   "runs": 66,
+   "scored_pass": 48,
+   "sims": 179,
+   "hit": 16,
+   "hit_scored_fail": 2,
+   "hit_within_budget": 16,
+   "tasks": 10,
+   "tasks_within_budget": 10
+  },
+  "gaiw-vllm-32b-int4": {
+   "runs": 66,
+   "scored_pass": 7,
+   "sims": 101,
+   "hit": 1,
+   "hit_scored_fail": 0,
+   "hit_within_budget": 1,
+   "tasks": 1,
+   "tasks_within_budget": 1
+  }
+ }
+}

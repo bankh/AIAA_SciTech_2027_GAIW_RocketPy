@@ -1,0 +1,23 @@
+[system]
+You are an engineering-design assistant working inside GenAI Workbench. You reason about single-stage sounding rockets simulated with RocketPy. Units are SI. Answer only with the JSON object requested.
+
+[user]
+Task (repair, feedback):
+{
+ "seeded_failure": {
+  "metric": "stability_margin_within_bounds",
+  "perturbation": "fin span reduced to 54% of the reference and root chord shortened",
+  "observed_static_margin": -0.278
+ },
+ "constraints": {
+  "stability_margin_min": 1.5,
+  "max_dry_mass_kg": 47.29,
+  "apogee_change_max_pct": 25
+ },
+ "budget": {
+  "simulator_calls": 10
+ }
+}
+
+Frame the task: list the quantitative targets and constraints, the levers that move each metric (mass, fin area, drag, motor position), and a short plan.
+Reply with JSON: {"targets": {...}, "constraints": {...}, "levers": [...], "plan": "<text>"}

@@ -1,0 +1,80 @@
+id: gen-subsonic-nplus-standard-001
+capability: generation
+regime:
+  mach_band: subsonic
+  motor_class: N+
+  geometry_class: standard-axisymmetric
+  peak_mach: 0.395
+iteration_mode: feedback
+schema_version: '1.0'
+inputs:
+  motor:
+    thrust_curve:
+    - - 0.0
+      - 0.0
+    - - 0.1628
+      - 6810.07
+    - - 0.6511
+      - 6485.78
+    - - 2.4415
+      - 6161.49
+    - - 4.0691
+      - 5188.62
+    - - 4.9915
+      - 2918.6
+    - - 5.4255
+      - 0.0
+    burn_time: 5.425
+    dry_mass: 5.8468
+    dry_inertia:
+    - 0.25235
+    - 0.25235
+    - 0.016444
+    nozzle_radius_m: 0.0413
+    throat_radius_m: 0.015
+    grain_number: 6
+    grain_density_kg_m3: 1750.0
+    grain_outer_radius_m: 0.075
+    grain_initial_inner_radius_m: 0.0322
+    grain_initial_height_m: 0.1076
+    grain_separation_m: 0.004
+    grains_center_of_mass_position_m: 0.3798
+    center_of_dry_mass_position_m: 0.3598
+  environment:
+    latitude: 44.723
+    longitude: -79.678
+    elevation: 1000
+  flight:
+    rail_length_m: 6.7
+    inclination_deg: 88.7
+    heading_deg: 0
+  target:
+    apogee_m: 1240
+    apogee_tolerance_m: 60
+  constraints:
+    max_dry_mass_kg: 190.4
+    stability_margin_min: 1.5
+    out_of_rail_velocity_min_ms: 15.0
+  budget:
+    simulator_calls: 10
+expected_outputs:
+  artifact: rocketpy_parameters_json
+  note: the 'rocket' block of the simulator spec; motor/environment/flight are fixed
+oracle:
+  name: rocketpy@1.12.1
+  adjudication_rule: apogee_target_match AND stability_margin_within_bounds AND dry_mass_within_constraint
+    AND out_of_rail_velocity_min
+metrics:
+- id: apogee_target_match
+  pass_condition: abs(simulated_apogee_m - target.apogee_m) <= target.apogee_tolerance_m
+- id: stability_margin_within_bounds
+  pass_condition: simulated_stability_margin >= constraints.stability_margin_min
+- id: dry_mass_within_constraint
+  pass_condition: design_dry_mass_kg <= constraints.max_dry_mass_kg
+- id: out_of_rail_velocity_min
+  pass_condition: simulated_out_of_rail_velocity_ms >= constraints.out_of_rail_velocity_min_ms
+tags:
+- single-stage
+- single-motor
+- procedural
+source: procedural seed=20260926 stratum=subsonic/N+/standard-axisymmetric attempt=3

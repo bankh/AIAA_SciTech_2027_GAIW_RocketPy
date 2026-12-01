@@ -1,0 +1,94 @@
+id: rsn-supersonic-nplus-standard-002
+capability: reasoning
+regime:
+  mach_band: supersonic
+  motor_class: N+
+  geometry_class: standard-axisymmetric
+  peak_mach: 1.521
+iteration_mode: one_shot
+schema_version: '1.0'
+inputs:
+  design_spec:
+    name: procedural N+ supersonic
+    environment:
+      latitude: 39.256
+      longitude: -77.08
+      elevation: 200
+    motor:
+      thrust_curve:
+      - - 0.0
+        - 0.0
+      - - 0.1715
+        - 6920.24
+      - - 0.6861
+        - 6590.7
+      - - 2.573
+        - 6261.17
+      - - 4.2883
+        - 5272.56
+      - - 5.2603
+        - 2965.82
+      - - 5.7177
+        - 0.0
+      burn_time: 5.718
+      dry_mass: 6.2507
+      dry_inertia:
+      - 0.28919
+      - 0.28919
+      - 0.01758
+      nozzle_radius_m: 0.0413
+      throat_radius_m: 0.015
+      grain_number: 2
+      grain_density_kg_m3: 1750.0
+      grain_outer_radius_m: 0.075
+      grain_initial_inner_radius_m: 0.0318
+      grain_initial_height_m: 0.3435
+      grain_separation_m: 0.004
+      grains_center_of_mass_position_m: 0.3925
+      center_of_dry_mass_position_m: 0.3725
+    rocket:
+      radius_m: 0.1018
+      mass_kg: 28.3803
+      inertia:
+      - 13.9726
+      - 13.9726
+      - 0.14691
+      power_off_drag: 0.419
+      power_on_drag: 0.537
+      motor_position_m: -1.0328
+      nose:
+        length_m: 0.3229
+        kind: vonkarman
+        position_m: 1.0538
+      fins:
+        n: 4
+        root_chord_m: 0.3494
+        tip_chord_m: 0.2344
+        span_m: 0.3736
+        position_m: -0.8642
+    flight:
+      rail_length_m: 6.2
+      inclination_deg: 80.3
+      heading_deg: 0
+  question: Predict apogee above the launch site (m) and peak Mach for the given design
+    and flight conditions.
+  target:
+    apogee_tolerance_pct: 10
+expected_outputs:
+  artifact: apogee_prediction_json
+  fields:
+  - predicted_apogee_m
+  - predicted_max_mach
+  - rationale
+oracle:
+  name: rocketpy@1.12.1
+  adjudication_rule: apogee_prediction_within_tolerance
+metrics:
+- id: apogee_prediction_within_tolerance
+  pass_condition: abs(predicted_apogee_m - simulated_apogee_m) / simulated_apogee_m
+    <= target.apogee_tolerance_pct / 100
+tags:
+- single-stage
+- single-motor
+- procedural
+source: procedural seed=20260926 stratum=supersonic/N+/standard-axisymmetric attempt=1

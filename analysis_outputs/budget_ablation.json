@@ -1,0 +1,3743 @@
+{
+ "plan": {
+  "cells": [
+   {
+    "label": "L10k-S10",
+    "simulator_calls": 10,
+    "llm_tokens": 10000
+   },
+   {
+    "label": "L50k-S10",
+    "simulator_calls": 10,
+    "llm_tokens": 50000
+   },
+   {
+    "label": "L100k-S10",
+    "simulator_calls": 10,
+    "llm_tokens": 100000
+   },
+   {
+    "label": "L50k-S5",
+    "simulator_calls": 5,
+    "llm_tokens": 50000
+   },
+   {
+    "label": "L50k-S20",
+    "simulator_calls": 20,
+    "llm_tokens": 50000
+   }
+  ],
+  "center": {
+   "label": "L50k-S10",
+   "simulator_calls": 10,
+   "llm_tokens": 50000
+  },
+  "llm_sweep": [
+   "L10k-S10",
+   "L50k-S10",
+   "L100k-S10"
+  ],
+  "simulator_sweep": [
+   "L50k-S5",
+   "L50k-S10",
+   "L50k-S20"
+  ]
+ },
+ "records": 7458,
+ "budget_reading": "strict",
+ "sweeps": {
+  "llm_tokens": [
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-32b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 8,
+      "pass_rate": 0.1212,
+      "ci95": [
+       0.0627,
+       0.2214
+      ],
+      "budget_exceeded": 58,
+      "outcomes": {
+       "fail": 58,
+       "pass": 8
+      },
+      "mean_tokens": 10477.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.82,
+      "mean_simulator_wall_clock_s": 11.122,
+      "mean_iterations": 3.82
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 43,
+      "pass_rate": 0.6515,
+      "ci95": [
+       0.5311,
+       0.7552
+      ],
+      "budget_exceeded": 23,
+      "outcomes": {
+       "fail": 23,
+       "pass": 43
+      },
+      "mean_tokens": 24033.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 7.73,
+      "mean_simulator_wall_clock_s": 25.927,
+      "mean_iterations": 8.08
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 43,
+      "pass_rate": 0.6515,
+      "ci95": [
+       0.5311,
+       0.7552
+      ],
+      "budget_exceeded": 23,
+      "outcomes": {
+       "fail": 23,
+       "pass": 43
+      },
+      "mean_tokens": 24047.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 7.73,
+      "mean_simulator_wall_clock_s": 25.967,
+      "mean_iterations": 8.08
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-32b-direct",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 1,
+      "pass_rate": 0.0152,
+      "ci95": [
+       0.0027,
+       0.081
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 65,
+       "pass": 1
+      },
+      "mean_tokens": 968.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.337,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-32b-int4",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 4,
+      "pass_rate": 0.0606,
+      "ci95": [
+       0.0238,
+       0.1457
+      ],
+      "budget_exceeded": 62,
+      "outcomes": {
+       "pass": 4,
+       "fail": 62
+      },
+      "mean_tokens": 11401.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.55,
+      "mean_simulator_wall_clock_s": 151.054,
+      "mean_iterations": 4.55
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 7,
+      "pass_rate": 0.1061,
+      "ci95": [
+       0.0523,
+       0.2031
+      ],
+      "budget_exceeded": 58,
+      "outcomes": {
+       "fail": 59,
+       "pass": 7
+      },
+      "mean_tokens": 27993.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 9.44,
+      "mean_simulator_wall_clock_s": 292.756,
+      "mean_iterations": 10.33
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 10,
+      "pass_rate": 0.1515,
+      "ci95": [
+       0.0844,
+       0.2569
+      ],
+      "budget_exceeded": 56,
+      "outcomes": {
+       "fail": 56,
+       "pass": 10
+      },
+      "mean_tokens": 28015,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 9.45,
+      "mean_simulator_wall_clock_s": 276.72,
+      "mean_iterations": 10.3
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-72b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 26,
+      "pass_rate": 0.3939,
+      "ci95": [
+       0.285,
+       0.5145
+      ],
+      "budget_exceeded": 30,
+      "outcomes": {
+       "pass": 26,
+       "fail": 40
+      },
+      "mean_tokens": 7871.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.06,
+      "mean_simulator_wall_clock_s": 0.988,
+      "mean_iterations": 3.21
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 51,
+      "pass_rate": 0.7727,
+      "ci95": [
+       0.6583,
+       0.8571
+      ],
+      "budget_exceeded": 4,
+      "outcomes": {
+       "pass": 51,
+       "fail": 15
+      },
+      "mean_tokens": 12357.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.5,
+      "mean_simulator_wall_clock_s": 1.615,
+      "mean_iterations": 4.73
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 51,
+      "pass_rate": 0.7727,
+      "ci95": [
+       0.6583,
+       0.8571
+      ],
+      "budget_exceeded": 4,
+      "outcomes": {
+       "pass": 51,
+       "fail": 15
+      },
+      "mean_tokens": 12357.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.5,
+      "mean_simulator_wall_clock_s": 2.014,
+      "mean_iterations": 4.73
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-72b-direct",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 1029.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.032,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-7b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 20,
+      "outcomes": {
+       "abstain": 45,
+       "fail": 21
+      },
+      "mean_tokens": 6566.3,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1.98,
+      "mean_simulator_wall_clock_s": 52.572,
+      "mean_iterations": 2.74
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 16,
+      "outcomes": {
+       "abstain": 47,
+       "fail": 19
+      },
+      "mean_tokens": 12888.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.56,
+      "mean_simulator_wall_clock_s": 107.492,
+      "mean_iterations": 4.83
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 16,
+      "outcomes": {
+       "abstain": 47,
+       "fail": 19
+      },
+      "mean_tokens": 12888.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.56,
+      "mean_simulator_wall_clock_s": 107.492,
+      "mean_iterations": 4.83
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-7b-direct",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "abstain": 55,
+       "fail": 11
+      },
+      "mean_tokens": 854.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0.17,
+      "mean_simulator_wall_clock_s": 6.857,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-qwen3.8-27b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 66,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 39574.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0.97,
+      "mean_simulator_wall_clock_s": 5.255,
+      "mean_iterations": 0.97
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 24,
+      "pass_rate": 0.3636,
+      "ci95": [
+       0.2581,
+       0.4842
+      ],
+      "budget_exceeded": 42,
+      "outcomes": {
+       "pass": 24,
+       "fail": 42
+      },
+      "mean_tokens": 61218.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1.62,
+      "mean_simulator_wall_clock_s": 8.055,
+      "mean_iterations": 1.62
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 51,
+      "pass_rate": 0.7727,
+      "ci95": [
+       0.6583,
+       0.8571
+      ],
+      "budget_exceeded": 15,
+      "outcomes": {
+       "pass": 51,
+       "fail": 15
+      },
+      "mean_tokens": 69913.9,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1.92,
+      "mean_simulator_wall_clock_s": 8.914,
+      "mean_iterations": 1.92
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-reasoning",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 1,
+      "pass_rate": 0.0152,
+      "ci95": [
+       0.0027,
+       0.081
+      ],
+      "budget_exceeded": 65,
+      "outcomes": {
+       "fail": 65,
+       "pass": 1
+      },
+      "mean_tokens": 19787.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1.02,
+      "mean_simulator_wall_clock_s": 1.077,
+      "mean_iterations": 1.02
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 48,
+      "pass_rate": 0.7273,
+      "ci95": [
+       0.6096,
+       0.82
+      ],
+      "budget_exceeded": 18,
+      "outcomes": {
+       "pass": 48,
+       "fail": 18
+      },
+      "mean_tokens": 37993.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.83,
+      "mean_simulator_wall_clock_s": 1.585,
+      "mean_iterations": 2.83
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 63,
+      "pass_rate": 0.9545,
+      "ci95": [
+       0.8747,
+       0.9844
+      ],
+      "budget_exceeded": 3,
+      "outcomes": {
+       "pass": 63,
+       "fail": 3
+      },
+      "mean_tokens": 41560.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.2,
+      "mean_simulator_wall_clock_s": 2.044,
+      "mean_iterations": 3.2
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-reasoning-direct",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 1,
+      "pass_rate": 0.0152,
+      "ci95": [
+       0.0027,
+       0.081
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 65,
+       "pass": 1
+      },
+      "mean_tokens": 7442.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.282,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "null-action",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "abstain": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0,
+      "mean_simulator_wall_clock_s": 0,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "abstain": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0,
+      "mean_simulator_wall_clock_s": 0,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "abstain": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0,
+      "mean_simulator_wall_clock_s": 0,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-32b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 13,
+      "pass_rate": 0.197,
+      "ci95": [
+       0.1189,
+       0.3084
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 53,
+       "pass": 13
+      },
+      "mean_tokens": 968.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.259,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 13,
+      "pass_rate": 0.197,
+      "ci95": [
+       0.1189,
+       0.3084
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 53,
+       "pass": 13
+      },
+      "mean_tokens": 968.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.309,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 13,
+      "pass_rate": 0.197,
+      "ci95": [
+       0.1189,
+       0.3084
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 53,
+       "pass": 13
+      },
+      "mean_tokens": 968.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.245,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-32b-int4",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 976.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.355,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 976.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.354,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 974.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.358,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-72b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 983.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.206,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 983.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.215,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 983.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.209,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-7b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 932.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.354,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 932.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.355,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 932.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.355,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-qwen3.8-27b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 34,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 34998.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0.92,
+      "mean_simulator_wall_clock_s": 0.24,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 34,
+      "pass_rate": 0.5152,
+      "ci95": [
+       0.3971,
+       0.6315
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 34,
+       "fail": 32
+      },
+      "mean_tokens": 34998.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0.92,
+      "mean_simulator_wall_clock_s": 0.185,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 34,
+      "pass_rate": 0.5152,
+      "ci95": [
+       0.3971,
+       0.6315
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 34,
+       "fail": 32
+      },
+      "mean_tokens": 34998.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0.95,
+      "mean_simulator_wall_clock_s": 0.191,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-reasoning",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 1,
+      "pass_rate": 0.0152,
+      "ci95": [
+       0.0027,
+       0.081
+      ],
+      "budget_exceeded": 1,
+      "outcomes": {
+       "fail": 65,
+       "pass": 1
+      },
+      "mean_tokens": 10589.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.221,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 2,
+      "pass_rate": 0.0303,
+      "ci95": [
+       0.0083,
+       0.1039
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 64,
+       "pass": 2
+      },
+      "mean_tokens": 10589.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.204,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 2,
+      "pass_rate": 0.0303,
+      "ci95": [
+       0.0083,
+       0.1039
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 64,
+       "pass": 2
+      },
+      "mean_tokens": 10589.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.2,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "null-action",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.737,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.715,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.681,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-32b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 37,
+      "pass_rate": 0.5606,
+      "ci95": [
+       0.4408,
+       0.6737
+      ],
+      "budget_exceeded": 29,
+      "outcomes": {
+       "pass": 37,
+       "fail": 29
+      },
+      "mean_tokens": 7674.3,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.88,
+      "mean_simulator_wall_clock_s": 2.92,
+      "mean_iterations": 2.88
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 57,
+      "pass_rate": 0.8636,
+      "ci95": [
+       0.7607,
+       0.9266
+      ],
+      "budget_exceeded": 9,
+      "outcomes": {
+       "pass": 57,
+       "fail": 9
+      },
+      "mean_tokens": 12253.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 5.24,
+      "mean_simulator_wall_clock_s": 6.308,
+      "mean_iterations": 4.38
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 57,
+      "pass_rate": 0.8636,
+      "ci95": [
+       0.7607,
+       0.9266
+      ],
+      "budget_exceeded": 9,
+      "outcomes": {
+       "pass": 57,
+       "fail": 9
+      },
+      "mean_tokens": 12253.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 5.24,
+      "mean_simulator_wall_clock_s": 6.031,
+      "mean_iterations": 4.38
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-32b-direct",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 5,
+      "pass_rate": 0.0758,
+      "ci95": [
+       0.0328,
+       0.1654
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 61,
+       "pass": 5
+      },
+      "mean_tokens": 1420.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2,
+      "mean_simulator_wall_clock_s": 1.725,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-32b-int4",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 46,
+      "pass_rate": 0.697,
+      "ci95": [
+       0.5778,
+       0.7945
+      ],
+      "budget_exceeded": 20,
+      "outcomes": {
+       "pass": 46,
+       "fail": 20
+      },
+      "mean_tokens": 7005.8,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.73,
+      "mean_simulator_wall_clock_s": 2.574,
+      "mean_iterations": 2.73
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 66,
+      "pass_rate": 1.0,
+      "ci95": [
+       0.945,
+       1.0
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 66
+      },
+      "mean_tokens": 7805.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.98,
+      "mean_simulator_wall_clock_s": 2.002,
+      "mean_iterations": 2.98
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 66,
+      "pass_rate": 1.0,
+      "ci95": [
+       0.945,
+       1.0
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 66
+      },
+      "mean_tokens": 6935.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.71,
+      "mean_simulator_wall_clock_s": 1.889,
+      "mean_iterations": 2.71
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-72b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 52,
+      "pass_rate": 0.7879,
+      "ci95": [
+       0.6749,
+       0.8692
+      ],
+      "budget_exceeded": 14,
+      "outcomes": {
+       "pass": 52,
+       "fail": 14
+      },
+      "mean_tokens": 5179.9,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.14,
+      "mean_simulator_wall_clock_s": 0.581,
+      "mean_iterations": 2.14
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 65,
+      "pass_rate": 0.9848,
+      "ci95": [
+       0.919,
+       0.9973
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 65,
+       "fail": 1
+      },
+      "mean_tokens": 6217.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.48,
+      "mean_simulator_wall_clock_s": 0.642,
+      "mean_iterations": 2.5
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 65,
+      "pass_rate": 0.9848,
+      "ci95": [
+       0.919,
+       0.9973
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 65,
+       "fail": 1
+      },
+      "mean_tokens": 6217.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.48,
+      "mean_simulator_wall_clock_s": 1.386,
+      "mean_iterations": 2.5
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-72b-direct",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 24,
+      "pass_rate": 0.3636,
+      "ci95": [
+       0.2581,
+       0.4842
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 42,
+       "pass": 24
+      },
+      "mean_tokens": 1425.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2,
+      "mean_simulator_wall_clock_s": 0.327,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-7b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 2,
+      "pass_rate": 0.0303,
+      "ci95": [
+       0.0083,
+       0.1039
+      ],
+      "budget_exceeded": 50,
+      "outcomes": {
+       "fail": 64,
+       "pass": 2
+      },
+      "mean_tokens": 10337.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.58,
+      "mean_simulator_wall_clock_s": 63.059,
+      "mean_iterations": 3.79
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 4,
+      "pass_rate": 0.0606,
+      "ci95": [
+       0.0238,
+       0.1457
+      ],
+      "budget_exceeded": 38,
+      "outcomes": {
+       "fail": 62,
+       "pass": 4
+      },
+      "mean_tokens": 21757.8,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 7.64,
+      "mean_simulator_wall_clock_s": 100.499,
+      "mean_iterations": 7.58
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 4,
+      "pass_rate": 0.0606,
+      "ci95": [
+       0.0238,
+       0.1457
+      ],
+      "budget_exceeded": 38,
+      "outcomes": {
+       "fail": 62,
+       "pass": 4
+      },
+      "mean_tokens": 21757.8,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 7.64,
+      "mean_simulator_wall_clock_s": 100.504,
+      "mean_iterations": 7.58
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-7b-direct",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 1411.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2,
+      "mean_simulator_wall_clock_s": 36.167,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-qwen3.8-27b",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 66,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 34650.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2,
+      "mean_simulator_wall_clock_s": 0.37,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 64,
+      "pass_rate": 0.9697,
+      "ci95": [
+       0.8961,
+       0.9917
+      ],
+      "budget_exceeded": 2,
+      "outcomes": {
+       "pass": 64,
+       "fail": 2
+      },
+      "mean_tokens": 35625.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.06,
+      "mean_simulator_wall_clock_s": 0.364,
+      "mean_iterations": 1.06
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 66,
+      "pass_rate": 1.0,
+      "ci95": [
+       0.945,
+       1.0
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 66
+      },
+      "mean_tokens": 35625.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.06,
+      "mean_simulator_wall_clock_s": 0.522,
+      "mean_iterations": 1.06
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-reasoning",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 54,
+      "pass_rate": 0.8182,
+      "ci95": [
+       0.7085,
+       0.8928
+      ],
+      "budget_exceeded": 12,
+      "outcomes": {
+       "pass": 54,
+       "fail": 12
+      },
+      "mean_tokens": 8732.8,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.02,
+      "mean_simulator_wall_clock_s": 0.355,
+      "mean_iterations": 1.02
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 66,
+      "pass_rate": 1.0,
+      "ci95": [
+       0.945,
+       1.0
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 66
+      },
+      "mean_tokens": 10234.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.3,
+      "mean_simulator_wall_clock_s": 0.414,
+      "mean_iterations": 1.3
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 66,
+      "pass_rate": 1.0,
+      "ci95": [
+       0.945,
+       1.0
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 66
+      },
+      "mean_tokens": 10234.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.3,
+      "mean_simulator_wall_clock_s": 0.406,
+      "mean_iterations": 1.3
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-reasoning-direct",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 52,
+      "pass_rate": 0.7879,
+      "ci95": [
+       0.6749,
+       0.8692
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 52,
+       "fail": 14
+      },
+      "mean_tokens": 1967.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2,
+      "mean_simulator_wall_clock_s": 0.34,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "null-action",
+    "axis": "llm_tokens",
+    "fixed": {
+     "simulator_calls": 10
+    },
+    "points": [
+     {
+      "cell": "L10k-S10",
+      "budget": 10000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.567,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 50000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.499,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L100k-S10",
+      "budget": 100000,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.786,
+      "mean_iterations": 1
+     }
+    ]
+   }
+  ],
+  "simulator_calls": [
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-32b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 14,
+      "pass_rate": 0.2121,
+      "ci95": [
+       0.1308,
+       0.3251
+      ],
+      "budget_exceeded": 52,
+      "outcomes": {
+       "fail": 52,
+       "pass": 14
+      },
+      "mean_tokens": 15344.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.65,
+      "mean_simulator_wall_clock_s": 11.309,
+      "mean_iterations": 5.44
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 43,
+      "pass_rate": 0.6515,
+      "ci95": [
+       0.5311,
+       0.7552
+      ],
+      "budget_exceeded": 23,
+      "outcomes": {
+       "fail": 23,
+       "pass": 43
+      },
+      "mean_tokens": 24033.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 7.73,
+      "mean_simulator_wall_clock_s": 25.927,
+      "mean_iterations": 8.08
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 51,
+      "pass_rate": 0.7727,
+      "ci95": [
+       0.6583,
+       0.8571
+      ],
+      "budget_exceeded": 15,
+      "outcomes": {
+       "fail": 15,
+       "pass": 51
+      },
+      "mean_tokens": 29183.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 9.64,
+      "mean_simulator_wall_clock_s": 57.003,
+      "mean_iterations": 9.64
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-32b-direct",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 1,
+      "pass_rate": 0.0152,
+      "ci95": [
+       0.0027,
+       0.081
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 65,
+       "pass": 1
+      },
+      "mean_tokens": 968.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.337,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-32b-int4",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 2,
+      "pass_rate": 0.0303,
+      "ci95": [
+       0.0083,
+       0.1039
+      ],
+      "budget_exceeded": 62,
+      "outcomes": {
+       "fail": 64,
+       "pass": 2
+      },
+      "mean_tokens": 14844.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.89,
+      "mean_simulator_wall_clock_s": 161.394,
+      "mean_iterations": 5.86
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 7,
+      "pass_rate": 0.1061,
+      "ci95": [
+       0.0523,
+       0.2031
+      ],
+      "budget_exceeded": 58,
+      "outcomes": {
+       "fail": 59,
+       "pass": 7
+      },
+      "mean_tokens": 27993.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 9.44,
+      "mean_simulator_wall_clock_s": 292.756,
+      "mean_iterations": 10.33
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 13,
+      "pass_rate": 0.197,
+      "ci95": [
+       0.1189,
+       0.3084
+      ],
+      "budget_exceeded": 51,
+      "outcomes": {
+       "fail": 53,
+       "pass": 13
+      },
+      "mean_tokens": 45857.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 16.48,
+      "mean_simulator_wall_clock_s": 552.006,
+      "mean_iterations": 16.52
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-72b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 35,
+      "pass_rate": 0.5303,
+      "ci95": [
+       0.4116,
+       0.6457
+      ],
+      "budget_exceeded": 19,
+      "outcomes": {
+       "pass": 35,
+       "fail": 31
+      },
+      "mean_tokens": 9807.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.44,
+      "mean_simulator_wall_clock_s": 0.992,
+      "mean_iterations": 3.91
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 51,
+      "pass_rate": 0.7727,
+      "ci95": [
+       0.6583,
+       0.8571
+      ],
+      "budget_exceeded": 4,
+      "outcomes": {
+       "pass": 51,
+       "fail": 15
+      },
+      "mean_tokens": 12357.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.5,
+      "mean_simulator_wall_clock_s": 1.615,
+      "mean_iterations": 4.73
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 54,
+      "pass_rate": 0.8182,
+      "ci95": [
+       0.7085,
+       0.8928
+      ],
+      "budget_exceeded": 1,
+      "outcomes": {
+       "pass": 54,
+       "fail": 12
+      },
+      "mean_tokens": 12927.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.74,
+      "mean_simulator_wall_clock_s": 3.442,
+      "mean_iterations": 4.91
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-72b-direct",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 1029.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.032,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-7b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 20,
+      "outcomes": {
+       "abstain": 45,
+       "fail": 21
+      },
+      "mean_tokens": 8359.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.27,
+      "mean_simulator_wall_clock_s": 62.035,
+      "mean_iterations": 3.36
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 16,
+      "outcomes": {
+       "abstain": 47,
+       "fail": 19
+      },
+      "mean_tokens": 12888.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.56,
+      "mean_simulator_wall_clock_s": 107.492,
+      "mean_iterations": 4.83
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 1,
+      "pass_rate": 0.0152,
+      "ci95": [
+       0.0027,
+       0.081
+      ],
+      "budget_exceeded": 14,
+      "outcomes": {
+       "abstain": 47,
+       "fail": 18,
+       "pass": 1
+      },
+      "mean_tokens": 16876.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.97,
+      "mean_simulator_wall_clock_s": 161.88,
+      "mean_iterations": 6.06
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-7b-direct",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "abstain": 55,
+       "fail": 11
+      },
+      "mean_tokens": 854.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0.17,
+      "mean_simulator_wall_clock_s": 6.857,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-qwen3.8-27b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 24,
+      "pass_rate": 0.3636,
+      "ci95": [
+       0.2581,
+       0.4842
+      ],
+      "budget_exceeded": 42,
+      "outcomes": {
+       "pass": 24,
+       "fail": 42
+      },
+      "mean_tokens": 61218.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1.62,
+      "mean_simulator_wall_clock_s": 8.102,
+      "mean_iterations": 1.62
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 24,
+      "pass_rate": 0.3636,
+      "ci95": [
+       0.2581,
+       0.4842
+      ],
+      "budget_exceeded": 42,
+      "outcomes": {
+       "pass": 24,
+       "fail": 42
+      },
+      "mean_tokens": 61218.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1.62,
+      "mean_simulator_wall_clock_s": 8.055,
+      "mean_iterations": 1.62
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 24,
+      "pass_rate": 0.3636,
+      "ci95": [
+       0.2581,
+       0.4842
+      ],
+      "budget_exceeded": 42,
+      "outcomes": {
+       "pass": 24,
+       "fail": 42
+      },
+      "mean_tokens": 61218.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1.62,
+      "mean_simulator_wall_clock_s": 8.126,
+      "mean_iterations": 1.62
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-reasoning",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 48,
+      "pass_rate": 0.7273,
+      "ci95": [
+       0.6096,
+       0.82
+      ],
+      "budget_exceeded": 18,
+      "outcomes": {
+       "pass": 48,
+       "fail": 18
+      },
+      "mean_tokens": 37993.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.83,
+      "mean_simulator_wall_clock_s": 1.583,
+      "mean_iterations": 2.83
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 48,
+      "pass_rate": 0.7273,
+      "ci95": [
+       0.6096,
+       0.82
+      ],
+      "budget_exceeded": 18,
+      "outcomes": {
+       "pass": 48,
+       "fail": 18
+      },
+      "mean_tokens": 37993.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.83,
+      "mean_simulator_wall_clock_s": 1.585,
+      "mean_iterations": 2.83
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 48,
+      "pass_rate": 0.7273,
+      "ci95": [
+       0.6096,
+       0.82
+      ],
+      "budget_exceeded": 18,
+      "outcomes": {
+       "pass": 48,
+       "fail": 18
+      },
+      "mean_tokens": 37993.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.83,
+      "mean_simulator_wall_clock_s": 1.573,
+      "mean_iterations": 2.83
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "gaiw-vllm-reasoning-direct",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 1,
+      "pass_rate": 0.0152,
+      "ci95": [
+       0.0027,
+       0.081
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 65,
+       "pass": 1
+      },
+      "mean_tokens": 7442.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.282,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "generation",
+    "agent_id": "null-action",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "abstain": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0,
+      "mean_simulator_wall_clock_s": 0,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "abstain": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0,
+      "mean_simulator_wall_clock_s": 0,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "abstain": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0,
+      "mean_simulator_wall_clock_s": 0,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-32b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 13,
+      "pass_rate": 0.197,
+      "ci95": [
+       0.1189,
+       0.3084
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 53,
+       "pass": 13
+      },
+      "mean_tokens": 968.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.236,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 13,
+      "pass_rate": 0.197,
+      "ci95": [
+       0.1189,
+       0.3084
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 53,
+       "pass": 13
+      },
+      "mean_tokens": 968.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.309,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 13,
+      "pass_rate": 0.197,
+      "ci95": [
+       0.1189,
+       0.3084
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 53,
+       "pass": 13
+      },
+      "mean_tokens": 968.1,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.268,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-32b-int4",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 974.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.357,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 976.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.354,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 13,
+      "pass_rate": 0.197,
+      "ci95": [
+       0.1189,
+       0.3084
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 13,
+       "fail": 53
+      },
+      "mean_tokens": 974.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.357,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-72b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 983.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.211,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 983.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.215,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 983.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.219,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-7b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 932.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.362,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 932.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.355,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 932.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.357,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-qwen3.8-27b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 33,
+      "pass_rate": 0.5,
+      "ci95": [
+       0.3827,
+       0.6173
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 33,
+       "fail": 33
+      },
+      "mean_tokens": 34637.9,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0.94,
+      "mean_simulator_wall_clock_s": 0.24,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 34,
+      "pass_rate": 0.5152,
+      "ci95": [
+       0.3971,
+       0.6315
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 34,
+       "fail": 32
+      },
+      "mean_tokens": 34998.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0.92,
+      "mean_simulator_wall_clock_s": 0.185,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 34,
+      "pass_rate": 0.5152,
+      "ci95": [
+       0.3971,
+       0.6315
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 34,
+       "fail": 32
+      },
+      "mean_tokens": 34998.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 0.95,
+      "mean_simulator_wall_clock_s": 0.196,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "gaiw-vllm-reasoning",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 2,
+      "pass_rate": 0.0303,
+      "ci95": [
+       0.0083,
+       0.1039
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 64,
+       "pass": 2
+      },
+      "mean_tokens": 10589.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.201,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 2,
+      "pass_rate": 0.0303,
+      "ci95": [
+       0.0083,
+       0.1039
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 64,
+       "pass": 2
+      },
+      "mean_tokens": 10589.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.204,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 2,
+      "pass_rate": 0.0303,
+      "ci95": [
+       0.0083,
+       0.1039
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 64,
+       "pass": 2
+      },
+      "mean_tokens": 10589.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.202,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "reasoning",
+    "agent_id": "null-action",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.609,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.715,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 12,
+      "pass_rate": 0.1818,
+      "ci95": [
+       0.1072,
+       0.2915
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 54,
+       "pass": 12
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.583,
+      "mean_iterations": 1
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-32b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 39,
+      "pass_rate": 0.5909,
+      "ci95": [
+       0.4705,
+       0.7013
+      ],
+      "budget_exceeded": 27,
+      "outcomes": {
+       "pass": 39,
+       "fail": 27
+      },
+      "mean_tokens": 8772.9,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.88,
+      "mean_simulator_wall_clock_s": 2.829,
+      "mean_iterations": 3.29
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 57,
+      "pass_rate": 0.8636,
+      "ci95": [
+       0.7607,
+       0.9266
+      ],
+      "budget_exceeded": 9,
+      "outcomes": {
+       "pass": 57,
+       "fail": 9
+      },
+      "mean_tokens": 12253.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 5.24,
+      "mean_simulator_wall_clock_s": 6.308,
+      "mean_iterations": 4.38
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 63,
+      "pass_rate": 0.9545,
+      "ci95": [
+       0.8747,
+       0.9844
+      ],
+      "budget_exceeded": 3,
+      "outcomes": {
+       "pass": 63,
+       "fail": 3
+      },
+      "mean_tokens": 13878.3,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 5.88,
+      "mean_simulator_wall_clock_s": 6.289,
+      "mean_iterations": 4.88
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-32b-direct",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 5,
+      "pass_rate": 0.0758,
+      "ci95": [
+       0.0328,
+       0.1654
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 61,
+       "pass": 5
+      },
+      "mean_tokens": 1420.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2,
+      "mean_simulator_wall_clock_s": 1.725,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-32b-int4",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 58,
+      "pass_rate": 0.8788,
+      "ci95": [
+       0.7786,
+       0.9373
+      ],
+      "budget_exceeded": 8,
+      "outcomes": {
+       "pass": 58,
+       "fail": 8
+      },
+      "mean_tokens": 7098.5,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.62,
+      "mean_simulator_wall_clock_s": 1.861,
+      "mean_iterations": 2.74
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 66,
+      "pass_rate": 1.0,
+      "ci95": [
+       0.945,
+       1.0
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 66
+      },
+      "mean_tokens": 7805.2,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.98,
+      "mean_simulator_wall_clock_s": 2.002,
+      "mean_iterations": 2.98
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 66,
+      "pass_rate": 1.0,
+      "ci95": [
+       0.945,
+       1.0
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 66
+      },
+      "mean_tokens": 7019,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.74,
+      "mean_simulator_wall_clock_s": 2.599,
+      "mean_iterations": 2.74
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-72b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 58,
+      "pass_rate": 0.8788,
+      "ci95": [
+       0.7786,
+       0.9373
+      ],
+      "budget_exceeded": 8,
+      "outcomes": {
+       "pass": 58,
+       "fail": 8
+      },
+      "mean_tokens": 5493.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.14,
+      "mean_simulator_wall_clock_s": 0.558,
+      "mean_iterations": 2.26
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 65,
+      "pass_rate": 0.9848,
+      "ci95": [
+       0.919,
+       0.9973
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 65,
+       "fail": 1
+      },
+      "mean_tokens": 6217.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.48,
+      "mean_simulator_wall_clock_s": 0.642,
+      "mean_iterations": 2.5
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 65,
+      "pass_rate": 0.9848,
+      "ci95": [
+       0.919,
+       0.9973
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 65,
+       "fail": 1
+      },
+      "mean_tokens": 6217.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 3.48,
+      "mean_simulator_wall_clock_s": 1.408,
+      "mean_iterations": 2.5
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-72b-direct",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 24,
+      "pass_rate": 0.3636,
+      "ci95": [
+       0.2581,
+       0.4842
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 42,
+       "pass": 24
+      },
+      "mean_tokens": 1425.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2,
+      "mean_simulator_wall_clock_s": 0.327,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-7b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 4,
+      "pass_rate": 0.0606,
+      "ci95": [
+       0.0238,
+       0.1457
+      ],
+      "budget_exceeded": 43,
+      "outcomes": {
+       "fail": 62,
+       "pass": 4
+      },
+      "mean_tokens": 12250.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 4.58,
+      "mean_simulator_wall_clock_s": 63.079,
+      "mean_iterations": 4.52
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 4,
+      "pass_rate": 0.0606,
+      "ci95": [
+       0.0238,
+       0.1457
+      ],
+      "budget_exceeded": 38,
+      "outcomes": {
+       "fail": 62,
+       "pass": 4
+      },
+      "mean_tokens": 21757.8,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 7.64,
+      "mean_simulator_wall_clock_s": 100.499,
+      "mean_iterations": 7.58
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 6,
+      "pass_rate": 0.0909,
+      "ci95": [
+       0.0423,
+       0.1845
+      ],
+      "budget_exceeded": 29,
+      "outcomes": {
+       "fail": 60,
+       "pass": 6
+      },
+      "mean_tokens": 32180.9,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 11.36,
+      "mean_simulator_wall_clock_s": 139.736,
+      "mean_iterations": 10.83
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-7b-direct",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 1411.6,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2,
+      "mean_simulator_wall_clock_s": 36.167,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-qwen3.8-27b",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 64,
+      "pass_rate": 0.9697,
+      "ci95": [
+       0.8961,
+       0.9917
+      ],
+      "budget_exceeded": 2,
+      "outcomes": {
+       "pass": 64,
+       "fail": 2
+      },
+      "mean_tokens": 35625.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.06,
+      "mean_simulator_wall_clock_s": 0.366,
+      "mean_iterations": 1.06
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 64,
+      "pass_rate": 0.9697,
+      "ci95": [
+       0.8961,
+       0.9917
+      ],
+      "budget_exceeded": 2,
+      "outcomes": {
+       "pass": 64,
+       "fail": 2
+      },
+      "mean_tokens": 35625.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.06,
+      "mean_simulator_wall_clock_s": 0.364,
+      "mean_iterations": 1.06
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 64,
+      "pass_rate": 0.9697,
+      "ci95": [
+       0.8961,
+       0.9917
+      ],
+      "budget_exceeded": 2,
+      "outcomes": {
+       "pass": 64,
+       "fail": 2
+      },
+      "mean_tokens": 35625.7,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.06,
+      "mean_simulator_wall_clock_s": 0.362,
+      "mean_iterations": 1.06
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-reasoning",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 65,
+      "pass_rate": 0.9848,
+      "ci95": [
+       0.919,
+       0.9973
+      ],
+      "budget_exceeded": 1,
+      "outcomes": {
+       "pass": 65,
+       "fail": 1
+      },
+      "mean_tokens": 10234.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.29,
+      "mean_simulator_wall_clock_s": 0.404,
+      "mean_iterations": 1.3
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 66,
+      "pass_rate": 1.0,
+      "ci95": [
+       0.945,
+       1.0
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 66
+      },
+      "mean_tokens": 10234.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.3,
+      "mean_simulator_wall_clock_s": 0.414,
+      "mean_iterations": 1.3
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 66,
+      "pass_rate": 1.0,
+      "ci95": [
+       0.945,
+       1.0
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 66
+      },
+      "mean_tokens": 10234.0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2.3,
+      "mean_simulator_wall_clock_s": 0.413,
+      "mean_iterations": 1.3
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "gaiw-vllm-reasoning-direct",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 0
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 52,
+      "pass_rate": 0.7879,
+      "ci95": [
+       0.6749,
+       0.8692
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "pass": 52,
+       "fail": 14
+      },
+      "mean_tokens": 1967.4,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 2,
+      "mean_simulator_wall_clock_s": 0.34,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 0
+     }
+    ]
+   },
+   {
+    "capability": "repair",
+    "agent_id": "null-action",
+    "axis": "simulator_calls",
+    "fixed": {
+     "llm_tokens": 50000
+    },
+    "points": [
+     {
+      "cell": "L50k-S5",
+      "budget": 5,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.481,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S10",
+      "budget": 10,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.499,
+      "mean_iterations": 1
+     },
+     {
+      "cell": "L50k-S20",
+      "budget": 20,
+      "n": 66,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.055
+      ],
+      "budget_exceeded": 0,
+      "outcomes": {
+       "fail": 66
+      },
+      "mean_tokens": 0,
+      "mean_usd": 0.0,
+      "mean_simulator_calls": 1,
+      "mean_simulator_wall_clock_s": 0.417,
+      "mean_iterations": 1
+     }
+    ]
+   }
+  ]
+ }
+}

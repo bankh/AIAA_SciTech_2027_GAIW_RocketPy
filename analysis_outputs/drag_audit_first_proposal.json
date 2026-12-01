@@ -1,0 +1,58 @@
+{
+ "gaiw-vllm-7b": {
+  "first_sim": 66,
+  "first_pass_taskdrag": 0,
+  "first_pass_taskdrag_within_budget": 0,
+  "tasks": 0
+ },
+ "gaiw-vllm-32b": {
+  "first_sim": 66,
+  "first_pass_taskdrag": 2,
+  "first_pass_taskdrag_within_budget": 2,
+  "tasks": 2
+ },
+ "gaiw-vllm-72b": {
+  "first_sim": 66,
+  "first_pass_taskdrag": 6,
+  "first_pass_taskdrag_within_budget": 6,
+  "tasks": 3
+ },
+ "gaiw-vllm-qwen3.8-27b": {
+  "first_sim": 66,
+  "first_pass_taskdrag": 4,
+  "first_pass_taskdrag_within_budget": 4,
+  "tasks": 4
+ },
+ "gaiw-vllm-reasoning": {
+  "first_sim": 66,
+  "first_pass_taskdrag": 5,
+  "first_pass_taskdrag_within_budget": 5,
+  "tasks": 5
+ },
+ "gaiw-vllm-32b-int4": {
+  "first_sim": 66,
+  "first_pass_taskdrag": 1,
+  "first_pass_taskdrag_within_budget": 1,
+  "tasks": 1
+ },
+ "gaiw-vllm-7b-direct": {
+  "runs": 66,
+  "direct_sim": 11,
+  "direct_pass_taskdrag": 0
+ },
+ "gaiw-vllm-32b-direct": {
+  "runs": 66,
+  "direct_sim": 66,
+  "direct_pass_taskdrag": 6
+ },
+ "gaiw-vllm-72b-direct": {
+  "runs": 66,
+  "direct_sim": 66,
+  "direct_pass_taskdrag": 6
+ },
+ "gaiw-vllm-reasoning-direct": {
+  "runs": 66,
+  "direct_sim": 66,
+  "direct_pass_taskdrag": 5
+ }
+}

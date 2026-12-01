@@ -1,0 +1,94 @@
+id: rsn-subsonic-ij-standard-001
+capability: reasoning
+regime:
+  mach_band: subsonic
+  motor_class: I-J
+  geometry_class: standard-axisymmetric
+  peak_mach: 0.465
+iteration_mode: one_shot
+schema_version: '1.0'
+inputs:
+  design_spec:
+    name: procedural I-J subsonic
+    environment:
+      latitude: 28.855
+      longitude: -111.182
+      elevation: 1000
+    motor:
+      thrust_curve:
+      - - 0.0
+        - 0.0
+      - - 0.0807
+        - 188.58
+      - - 0.3227
+        - 179.6
+      - - 1.2102
+        - 170.62
+      - - 2.017
+        - 143.68
+      - - 2.4742
+        - 80.82
+      - - 2.6893
+        - 0.0
+      burn_time: 2.689
+      dry_mass: 0.2282
+      dry_inertia:
+      - 0.00032
+      - 0.00032
+      - 9.1e-05
+      nozzle_radius_m: 0.0155
+      throat_radius_m: 0.0056
+      grain_number: 4
+      grain_density_kg_m3: 1750.0
+      grain_outer_radius_m: 0.0282
+      grain_initial_inner_radius_m: 0.0124
+      grain_initial_height_m: 0.0158
+      grain_separation_m: 0.004
+      grains_center_of_mass_position_m: 0.0847
+      center_of_dry_mass_position_m: 0.0647
+    rocket:
+      radius_m: 0.0433
+      mass_kg: 1.6086
+      inertia:
+      - 0.1365
+      - 0.1365
+      - 0.0015
+      power_off_drag: 0.417
+      power_on_drag: 0.452
+      motor_position_m: -0.4255
+      nose:
+        length_m: 0.1406
+        kind: ogive
+        position_m: 0.4342
+      fins:
+        n: 4
+        root_chord_m: 0.0826
+        tip_chord_m: 0.0426
+        span_m: 0.0824
+        position_m: -0.356
+    flight:
+      rail_length_m: 3.44
+      inclination_deg: 80.6
+      heading_deg: 0
+  question: Predict apogee above the launch site (m) and peak Mach for the given design
+    and flight conditions.
+  target:
+    apogee_tolerance_pct: 10
+expected_outputs:
+  artifact: apogee_prediction_json
+  fields:
+  - predicted_apogee_m
+  - predicted_max_mach
+  - rationale
+oracle:
+  name: rocketpy@1.12.1
+  adjudication_rule: apogee_prediction_within_tolerance
+metrics:
+- id: apogee_prediction_within_tolerance
+  pass_condition: abs(predicted_apogee_m - simulated_apogee_m) / simulated_apogee_m
+    <= target.apogee_tolerance_pct / 100
+tags:
+- single-stage
+- single-motor
+- procedural
+source: procedural seed=20260926 stratum=subsonic/I-J/standard-axisymmetric attempt=1

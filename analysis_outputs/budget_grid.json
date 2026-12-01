@@ -1,0 +1,129 @@
+{
+ "cells": [
+  {
+   "label": "L10k-S10",
+   "simulator_calls": 10,
+   "llm_tokens": 10000
+  },
+  {
+   "label": "L50k-S10",
+   "simulator_calls": 10,
+   "llm_tokens": 50000
+  },
+  {
+   "label": "L100k-S10",
+   "simulator_calls": 10,
+   "llm_tokens": 100000
+  },
+  {
+   "label": "L50k-S5",
+   "simulator_calls": 5,
+   "llm_tokens": 50000
+  },
+  {
+   "label": "L50k-S20",
+   "simulator_calls": 20,
+   "llm_tokens": 50000
+  }
+ ],
+ "center": {
+  "label": "L50k-S10",
+  "simulator_calls": 10,
+  "llm_tokens": 50000
+ },
+ "llm_sweep": [
+  "L10k-S10",
+  "L50k-S10",
+  "L100k-S10"
+ ],
+ "simulator_sweep": [
+  "L50k-S5",
+  "L50k-S10",
+  "L50k-S20"
+ ],
+ "run_cells": [
+  "L10k-S10",
+  "L50k-S10",
+  "L100k-S10",
+  "L50k-S5",
+  "L50k-S20"
+ ],
+ "agents": [
+  "gaiw-qwen2.5-7b",
+  "null-action"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "tasks": [
+  "gen-subsonic-ah-standard-001",
+  "gen-subsonic-ah-standard-002",
+  "gen-subsonic-ij-standard-001",
+  "gen-subsonic-ij-standard-002",
+  "gen-subsonic-km-standard-001",
+  "gen-subsonic-km-standard-002",
+  "gen-subsonic-nplus-standard-001",
+  "gen-subsonic-nplus-standard-002",
+  "gen-supersonic-ij-standard-001",
+  "gen-supersonic-ij-standard-002",
+  "gen-supersonic-km-standard-001",
+  "gen-supersonic-km-standard-002",
+  "gen-supersonic-nplus-standard-001",
+  "gen-supersonic-nplus-standard-002",
+  "gen-transonic-ah-standard-001",
+  "gen-transonic-ah-standard-002",
+  "gen-transonic-ij-standard-001",
+  "gen-transonic-ij-standard-002",
+  "gen-transonic-km-standard-001",
+  "gen-transonic-km-standard-002",
+  "gen-transonic-nplus-standard-001",
+  "gen-transonic-nplus-standard-002",
+  "rep-subsonic-ah-standard-001",
+  "rep-subsonic-ah-standard-002",
+  "rep-subsonic-ij-standard-001",
+  "rep-subsonic-ij-standard-002",
+  "rep-subsonic-km-standard-001",
+  "rep-subsonic-km-standard-002",
+  "rep-subsonic-nplus-standard-001",
+  "rep-subsonic-nplus-standard-002",
+  "rep-supersonic-ij-standard-001",
+  "rep-supersonic-ij-standard-002",
+  "rep-supersonic-km-standard-001",
+  "rep-supersonic-km-standard-002",
+  "rep-supersonic-nplus-standard-001",
+  "rep-supersonic-nplus-standard-002",
+  "rep-transonic-ah-standard-001",
+  "rep-transonic-ah-standard-002",
+  "rep-transonic-ij-standard-001",
+  "rep-transonic-ij-standard-002",
+  "rep-transonic-km-standard-001",
+  "rep-transonic-km-standard-002",
+  "rep-transonic-nplus-standard-001",
+  "rep-transonic-nplus-standard-002",
+  "rsn-subsonic-ah-standard-001",
+  "rsn-subsonic-ah-standard-002",
+  "rsn-subsonic-ij-standard-001",
+  "rsn-subsonic-ij-standard-002",
+  "rsn-subsonic-km-standard-001",
+  "rsn-subsonic-km-standard-002",
+  "rsn-subsonic-nplus-standard-001",
+  "rsn-subsonic-nplus-standard-002",
+  "rsn-supersonic-ij-standard-001",
+  "rsn-supersonic-ij-standard-002",
+  "rsn-supersonic-km-standard-001",
+  "rsn-supersonic-km-standard-002",
+  "rsn-supersonic-nplus-standard-001",
+  "rsn-supersonic-nplus-standard-002",
+  "rsn-transonic-ah-standard-001",
+  "rsn-transonic-ah-standard-002",
+  "rsn-transonic-ij-standard-001",
+  "rsn-transonic-ij-standard-002",
+  "rsn-transonic-km-standard-001",
+  "rsn-transonic-km-standard-002",
+  "rsn-transonic-nplus-standard-001",
+  "rsn-transonic-nplus-standard-002"
+ ],
+ "runs_total": 1980
+}

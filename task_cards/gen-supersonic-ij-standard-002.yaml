@@ -1,0 +1,80 @@
+id: gen-supersonic-ij-standard-002
+capability: generation
+regime:
+  mach_band: supersonic
+  motor_class: I-J
+  geometry_class: standard-axisymmetric
+  peak_mach: 1.395
+iteration_mode: feedback
+schema_version: '1.0'
+inputs:
+  motor:
+    thrust_curve:
+    - - 0.0
+      - 0.0
+    - - 0.0469
+      - 1050.09
+    - - 0.1877
+      - 1000.08
+    - - 0.704
+      - 950.08
+    - - 1.1733
+      - 800.07
+    - - 1.4393
+      - 450.04
+    - - 1.5644
+      - 0.0
+    burn_time: 1.564
+    dry_mass: 0.4033
+    dry_inertia:
+    - 0.00142
+    - 0.00142
+    - 0.000268
+    nozzle_radius_m: 0.0201
+    throat_radius_m: 0.0073
+    grain_number: 6
+    grain_density_kg_m3: 1750.0
+    grain_outer_radius_m: 0.0365
+    grain_initial_inner_radius_m: 0.0181
+    grain_initial_height_m: 0.0219
+    grain_separation_m: 0.004
+    grains_center_of_mass_position_m: 0.1228
+    center_of_dry_mass_position_m: 0.1028
+  environment:
+    latitude: 33.89
+    longitude: -103.596
+    elevation: 500
+  flight:
+    rail_length_m: 5.14
+    inclination_deg: 85.5
+    heading_deg: 0
+  target:
+    apogee_m: 1350
+    apogee_tolerance_m: 70
+  constraints:
+    max_dry_mass_kg: 1.59
+    stability_margin_min: 1.5
+    out_of_rail_velocity_min_ms: 15.0
+  budget:
+    simulator_calls: 10
+expected_outputs:
+  artifact: rocketpy_parameters_json
+  note: the 'rocket' block of the simulator spec; motor/environment/flight are fixed
+oracle:
+  name: rocketpy@1.12.1
+  adjudication_rule: apogee_target_match AND stability_margin_within_bounds AND dry_mass_within_constraint
+    AND out_of_rail_velocity_min
+metrics:
+- id: apogee_target_match
+  pass_condition: abs(simulated_apogee_m - target.apogee_m) <= target.apogee_tolerance_m
+- id: stability_margin_within_bounds
+  pass_condition: simulated_stability_margin >= constraints.stability_margin_min
+- id: dry_mass_within_constraint
+  pass_condition: design_dry_mass_kg <= constraints.max_dry_mass_kg
+- id: out_of_rail_velocity_min
+  pass_condition: simulated_out_of_rail_velocity_ms >= constraints.out_of_rail_velocity_min_ms
+tags:
+- single-stage
+- single-motor
+- procedural
+source: procedural seed=20260926 stratum=supersonic/I-J/standard-axisymmetric attempt=6

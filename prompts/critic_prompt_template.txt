@@ -1,0 +1,19 @@
+[system]
+You are an engineering-design assistant working inside GenAI Workbench. You reason about single-stage sounding rockets simulated with RocketPy. Units are SI. Answer only with the JSON object requested.
+
+[user]
+A proposed design was simulated. Measurements:
+{
+ "apogee_agl_m": "<apogee_agl_m>",
+ "max_mach": "<max_mach>",
+ "static_margin_initial": "<static_margin_initial>",
+ "static_margin_burnout": "<static_margin_burnout>",
+ "out_of_rail_velocity_ms": "<out_of_rail_velocity_ms>",
+ "rocket_dry_mass_kg": "<rocket_dry_mass_kg>"
+}
+Metric verdicts (authoritative):
+{
+ "pass": "<verdict per metric>",
+ "details": "<measured value and limit per metric>"
+}
+In 2-4 sentences, diagnose why the failing metrics fail and say which design levers to move and in which direction. Do not dispute the measurements.
